@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cirulla · Filippo Lamanna</title>
-<meta name="description" content="Cirulla, the Ligurian card game, for iPhone: the regional rules as they are really played, three computer opponents, in English and Italian, and 362 automated tests.">
+<meta name="description" content="Cirulla, the Ligurian card game, for iPhone: the regional rules as they are really played, three computer opponents, in English and Italian, and 386 automated tests.">
 <meta property="og:title" content="Cirulla · Filippo Lamanna">
 <meta property="og:description" content="The Ligurian card game of fifteen, against the computer.">
 <meta property="og:image" content="https://filippolamanna.github.io/assets/img/og.png">
@@ -44,9 +44,10 @@
       <div><dt>ROLE</dt><dd>Solo, idea to device</dd></div>
       <div><dt>YEAR</dt><dd>2026</dd></div>
       <div><dt>STACK</dt><dd>Swift · SwiftUI · Swift Package Manager · Swift Testing</dd></div>
-      <div><dt>STATUS</dt><dd>Personal use</dd></div>
+      <div><dt>STATUS</dt><dd>On the App Store</dd></div>
     </dl>
     <p class="built"><span class="mono">BUILT ·</span> I chose the regional rules, the deck and the look, and caught a rules bug by playing it on my phone; the code was written with AI assistance (Claude Code), test-first.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6818526188" rel="noopener">Download on the App Store ↗</a>
   </header>
 
   <div class="chapters">
@@ -54,7 +55,7 @@
     <h2 class="mono">01 · WHAT IT DOES</h2>
     <div class="body">
       <p>Cirulla is a Ligurian card game in the Scopa family: you capture table cards that match your card or add up to 15. There are few good ways to play it on a phone, and card apps often get the regional rules wrong.</p>
-      <p>This iPhone app plays a full two-player match against the computer at three difficulty levels, following the rules as they are played in Liguria. It keeps the traditional secret declarations (buona and cirulla), shows a full score breakdown after each hand, and saves automatically so you can pick up later.</p>
+      <p>This iPhone app plays a full two-player match against the computer at three difficulty levels, following the rules as they are played in Liguria. It keeps the traditional secret declarations (buona and cirulla), shows a full score breakdown after each hand, and saves automatically so you can pick up later. It keeps your statistics: games played, won and lost at each level.</p>
       <p>It is in English and Italian. You choose the cards at first start, from three decks (Ligurian, Classic or the app's own Simple cards), and can switch at any time, even mid-game. Settings also hold the four house rules, capture hints, haptics, match length and a choice of two app icons.</p>
     </div>
   </section>
@@ -63,7 +64,7 @@
     <h2 class="mono">02 · HOW IT WORKS</h2>
     <div class="body">
       <ul>
-        <li>The game engine is a separate Swift package with no user interface. It encodes every rule: captures by equal value, by sum or by sum to 15, the Ace sweep, the seven of hearts (the matta), which takes its value only when you declare with it, the dealer's opening bonus and all end-of-hand scoring including primiera.</li>
+        <li>The game engine is a separate Swift package with no user interface. It encodes every rule: a card captures an equal card, a sum or cards adding up to 15, but an equal card on the table always comes first; an Ace sweeps the table unless an Ace is already there; the seven of hearts (the matta) takes its value when you declare with it and in the dealer's opening bonus; and all end-of-hand scoring including primiera.</li>
         <li>Every match comes from a seed, so any game can be replayed exactly from its seed and list of moves. That made rule bugs reproducible.</li>
         <li>Easy plays randomly but prefers captures. Medium looks one move ahead and weighs scopa chances, the seven of diamonds, diamonds, primiera and the risk of leaving a table the opponent can sweep.</li>
         <li>Hard uses Monte Carlo search: it deals the unseen cards at random many times, plays each option to the end of the hand, and picks the move with the best average result. It only sees what a real player would see.</li>
@@ -81,7 +82,7 @@
     <div class="body">
       <div class="shots shots-strip">
         <figure class="shot"><img src="/assets/img/cirulla/01-table.png" alt="The table with Classic cards and the deck on the dealer's side: the computer has taken a seven, and it is your turn" width="480" height="1043" loading="lazy"><figcaption class="mono">Your turn</figcaption></figure>
-        <figure class="shot"><img src="/assets/img/cirulla/02-scopa.png" alt="You clear the table: Your scopa!" width="480" height="1043" loading="lazy"><figcaption class="mono">Scopa</figcaption></figure>
+        <figure class="shot"><img src="/assets/img/cirulla/02-scopa.png" alt="You clear the table: Scopa!" width="480" height="1043" loading="lazy"><figcaption class="mono">Scopa</figcaption></figure>
         <figure class="shot"><img src="/assets/img/cirulla/03-hand-result.png" alt="The end-of-hand score breakdown, category by category" width="480" height="1043" loading="lazy"><figcaption class="mono">Hand over</figcaption></figure>
         <figure class="shot"><img src="/assets/img/cirulla/04-settings.png" alt="Settings: the Ligurian, Classic and Simple decks with sample cards, capture hints and haptics" width="480" height="1043" loading="lazy"><figcaption class="mono">Settings</figcaption></figure>
         <figure class="shot"><img src="/assets/img/cirulla/05-italian.png" alt="The table in Italian: the computer's move is described and the turn line reads Tocca a te" width="480" height="1043" loading="lazy"><figcaption class="mono">In Italian</figcaption></figure>
@@ -94,10 +95,10 @@
     <h2 class="mono">04 · RESULTS</h2>
     <div class="body">
       <div class="stats">
-        <div class="stat"><b>362</b><span>automated tests on the game engine and its packages, because for a traditional game the rules are the product</span></div>
+        <div class="stat"><b>386</b><span>automated tests on the game engine and its packages, because for a traditional game the rules are the product</span></div>
         <div class="stat"><b>3</b><span>AI levels, each checked by thousands of self-played matches to be clearly stronger than the one below</span></div>
         <div class="stat"><b>0</b><span>network calls and no personal data: everything runs on the phone</span></div>
-        <div class="stat"><b>215</b><span>commits, with about 6,500 lines of Swift in the app and packages</span></div>
+        <div class="stat"><b>264</b><span>commits, with about 7,500 lines of Swift in the app and packages</span></div>
       </div>
     </div>
   </section>
@@ -107,6 +108,7 @@
     <div class="body">
       <p>I made the product and rule decisions: which regional rules and house rules to follow, the three decks, declarations as unprompted gestures, and the "Osteria" look of felt green, cream cards and brass. The code was written with AI assistance (Claude Code): one model wrote the plans and another carried them out, test-first.</p>
       <p>Playing it on my phone, I caught a rules error the model had written into the spec: the capture obligation applies to the card you play, not your whole hand. The hard part was rule fidelity. Small misreadings change how the game feels, and only real play exposed them.</p>
+      <p>After launch, players' reviews found two more rules errors from the same spec: an equal card on the table must be taken before any sum, and an Ace does not sweep when an Ace is already on the table. I checked both against the Italian Wikipedia article on Cirulla and fixed them in version 1.0.1, with tests for each case.</p>
     </div>
   </section>
 
