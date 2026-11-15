@@ -64,7 +64,7 @@
     <h2 class="mono">02 · HOW IT WORKS</h2>
     <div class="body">
       <ul>
-        <li>The game engine is a separate Swift package with no user interface. It encodes every rule: a card captures an equal card, a sum or cards adding up to 15, but an equal card on the table always comes first; an Ace sweeps the table unless an Ace is already there; the seven of hearts (the matta) takes its value when you declare with it and in the dealer's opening bonus; and all end-of-hand scoring including primiera.</li>
+        <li>The game engine is a separate Swift package with no user interface. It encodes every rule: a card captures an equal card, cards that add up to its value, or cards that make 15 with it, but when an equal card is on the table it takes that card or makes 15, never a sum; an Ace sweeps the whole table for a scopa unless an Ace is already there; the seven of hearts (the matta) takes its value when you declare with it and in the dealer's opening bonus; and all end-of-hand scoring including primiera.</li>
         <li>Every match comes from a seed, so any game can be replayed exactly from its seed and list of moves. That made rule bugs reproducible.</li>
         <li>Easy plays randomly but prefers captures. Medium looks one move ahead and weighs scopa chances, the seven of diamonds, diamonds, primiera and the risk of leaving a table the opponent can sweep.</li>
         <li>Hard uses Monte Carlo search: it deals the unseen cards at random many times, plays each option to the end of the hand, and picks the move with the best average result. It only sees what a real player would see.</li>
@@ -108,7 +108,7 @@
     <div class="body">
       <p>I made the product and rule decisions: which regional rules and house rules to follow, the three decks, declarations as unprompted gestures, and the "Osteria" look of felt green, cream cards and brass. The code was written with AI assistance (Claude Code): one model wrote the plans and another carried them out, test-first.</p>
       <p>Playing it on my phone, I caught a rules error the model had written into the spec: the capture obligation applies to the card you play, not your whole hand. The hard part was rule fidelity. Small misreadings change how the game feels, and only real play exposed them.</p>
-      <p>After launch, players' reviews found two more rules errors from the same spec: an equal card on the table must be taken before any sum, and an Ace does not sweep when an Ace is already on the table. I checked both against the Italian Wikipedia article on Cirulla and fixed them in version 1.0.1, with tests for each case.</p>
+      <p>After launch, players' reviews found two more rules errors from the same spec: with an equal card on the table, the app would not let you make 15 instead, and an Ace that swept the table did not count as a scopa. I checked both against the Italian Wikipedia article on Cirulla and fixed them in version 1.0.1, with tests for each case.</p>
     </div>
   </section>
 
