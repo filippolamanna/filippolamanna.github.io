@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule · Filippo Lamanna</title>
+<meta name="description" content="Mule is an AI agent that buys customers' add-ons on vendor websites end to end: it finds the booking, adds the items, pays with a one-use card and closes the order. Code, not the model, decides what it may spend.">
+<meta property="og:title" content="Mule · Filippo Lamanna">
+<meta property="og:description" content="An AI agent that buys customers' add-ons on vendor websites end to end, with the money rules kept in code.">
+<meta property="og:image" content="https://filippolamanna.github.io/assets/img/og.png">
+<meta property="og:url" content="https://filippolamanna.github.io/work/mule/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/hud.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame-top">
+  <a class="wordmark" href="/">FILIPPO LAMANNA</a>
+  <button class="menu-btn mono" type="button" data-menu aria-expanded="false" aria-controls="nav">MENU</button>
+  <nav id="nav" class="nav mono" aria-label="Main">
+    <a href="/#work">CASES</a>
+    <a href="/#about">ABOUT</a>
+    <a href="/#contact">CONTACT</a>
+    <button type="button" data-theme-toggle>THEME</button>
+  </nav>
+</header>
+<footer class="frame-bottom mono">
+  <span class="status-left" aria-hidden="true"><span class="dot"></span><span data-clock>MILAN --:--</span></span>
+  <span class="status-right">OPEN TO NEW ROLES</span>
+</footer>
+<main id="main" class="project">
+  <a class="back mono" href="/#work">← ALL CASES</a>
+  <header class="project-head">
+    <div class="project-top mono"><span class="case-no">#003</span><span class="tag">AI AGENT</span><span class="stamp">IN PRODUCTION</span></div>
+    <h1 class="display">Mule</h1>
+    <p class="lede">An AI agent that buys customers' add-ons on vendor websites end to end: it finds the booking, adds the items, pays with a one-use card and closes the order. Code, not the model, decides what it may spend.</p>
+    <dl class="meta mono">
+      <div><dt>ROLE</dt><dd>Design, build, operate</dd></div>
+      <div><dt>YEAR</dt><dd>2026</dd></div>
+      <div><dt>STACK</dt><dd>Python · Playwright · Claude</dd></div>
+      <div><dt>STATUS</dt><dd>In production, supervised batches</dd></div>
+    </dl>
+    <p class="built"><span class="mono">BUILT ·</span> I designed the purchase flow and the money rules it cannot override, and supervise its live runs; the code was written with AI assistance (Claude Code).</p>
+  </header>
+
+  <div class="chapters">
+  <section class="chapter">
+    <h2 class="mono">01 · PROBLEM</h2>
+    <div class="body">
+      <p>Customers add extras to their booking at checkout, and every one of them then has to be bought by hand on the vendor's own website: find the booking, add the item, pay with a single-use card, and record the charge back in the admin tool.</p>
+      <p>Magpie (#002) took the retyping out of that work. The purchase itself still needed a person for every order, on more than ten vendor websites that each work differently, and the queue grows with every sale.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2 class="mono">02 · WHAT I BUILT</h2>
+    <div class="body">
+      <p>Mule works the purchase queue on its own. For each order it opens the booking on the vendor's site, adds what the customer paid for, checks the cart, pays, matches the charge and closes the order with a note for the team. Several workers run side by side, each with its own browser.</p>
+      <h3>The design bet</h3>
+      <p>The model drives the page; the money checks run in code, never in the model. A language model is good at finding the right button on a website it has never seen. It should not be the one deciding whether a price is acceptable.</p>
+      <ul>
+        <li><strong>The agent clicks, with limits.</strong> A model reads the page and picks the next step, guided by short notes per vendor. A cap on actions and a loop guard end a run that is going nowhere.</li>
+        <li><strong>Price checked in code.</strong> It pays only when the vendor's total is within 10% of what the customer paid. Above that, the order stops with the price in the reason, for a person to approve.</li>
+        <li><strong>One card per purchase.</strong> Each payment gets a single-use card capped just above the checked price, so a wrong click cannot overspend.</li>
+        <li><strong>Charge matched before closing.</strong> The order closes only when the charge on the card matches the cart.</li>
+        <li><strong>Never pays twice.</strong> A ledger records every step. A step that reached payment is never retried, and the stop switch waits until a payment in progress is recorded.</li>
+        <li><strong>Leaves things alone.</strong> It skips orders someone else is working on, vendors not yet approved, and items already on the booking. Daily caps on spend and model usage stop a batch cleanly.</li>
+        <li><strong>Reports every failure.</strong> Each one goes to a Slack message with the reason, so a person picks it up where Mule stopped.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter wide">
+    <h2 class="mono">03 · ARCHITECTURE</h2>
+    <div class="body">
+      <figure class="diagram">
+        <svg viewBox="0 0 900 290" role="img" aria-labelledby="mule-dia" font-family="JetBrains Mono, monospace" font-size="13">
+          <title id="mule-dia">Purchase queue, an AI agent driving the vendor website, money checks in code, then the admin tool records the charge and closes the order; a ledger logs every step.</title>
+          <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="10" y="40" width="190" height="80"/><rect x="235" y="40" width="190" height="80"/>
+            <rect class="hl" x="460" y="40" width="190" height="80" stroke="none"/><rect x="685" y="40" width="205" height="80"/>
+            <rect x="235" y="190" width="415" height="64"/>
+            <path d="M200 80H231" marker-end="url(#a3)"/><path d="M425 80H456" marker-end="url(#a3)"/><path d="M650 80H681" marker-end="url(#a3)"/>
+            <path d="M330 120V186" marker-end="url(#a3)"/><path d="M555 120V186" marker-end="url(#a3)"/>
+          </g>
+          <g fill="currentColor">
+            <text x="24" y="72">QUEUE</text><text x="24" y="94" opacity=".6">orders to buy</text>
+            <text x="249" y="72">AGENT</text><text x="249" y="94" opacity=".6">LLM drives the site</text>
+            <text x="699" y="72">ADMIN TOOL</text><text x="699" y="94" opacity=".6">charge in · closed</text>
+            <text x="249" y="218">LEDGER</text><text x="249" y="240" opacity=".6">every step logged · never pays twice</text>
+          </g>
+          <g fill="#0A0A0A"><text x="474" y="72">CHECKS IN CODE</text><text x="474" y="94" opacity=".7">price · card · charge</text></g>
+        </svg>
+        <figcaption class="mono">The model never sees a card number and never decides to pay.</figcaption>
+      </figure>
+      <p>Each order is one run: the agent proposes the next action on the page, and code carries out anything that touches money. The ledger is written before and after each step, so a crash or a stop mid-order resumes from the last safe point instead of starting over.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2 class="mono">04 · RESULTS</h2>
+    <div class="body">
+      <div class="stats">
+        <div class="stat"><b>1,300+</b><span>orders bought and closed since October 2026, across 2,000+ bookings on more than ten vendor websites</span></div>
+        <div class="stat"><b>3.5 min</b><span>median per order, from opening the booking to the charge recorded</span></div>
+        <div class="stat"><b>7 in 10</b><span>orders it starts finish without a person; the rest stop cleanly and go back to the team with a reason</span></div>
+        <div class="stat"><b>238</b><span>orders on its best day so far, with several workers running side by side</span></div>
+      </div>
+      <p>Every order Mule closes is one a support agent no longer buys by hand. No baseline was measured for a person doing the same purchase, so the time saved is not stated here. Model usage comes to under $1 per completed order, failures included. Most failures are the agent running out of actions on a page it could not read, and none of them paid twice. Every change to the payment path is reviewed independently before it goes live.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2 class="mono">05 · WHAT I LEARNED</h2>
+    <div class="body">
+      <ul>
+        <li>Let the model click, never let it spend. The rules about money live in code, with tests.</li>
+        <li>Design the stop before the start. A half-finished payment is worse than a failed order, so the stop switch waits for it.</li>
+        <li>A clean failure is a good outcome. An order that stops with a clear reason costs a person one minute; a wrong purchase costs a refund.</li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+  <nav class="next" aria-label="Next case"><a href="/work/orb/"><span class="next-meta mono">NEXT CASE · #004 · SLACK BOT</span><span class="next-name">Orb <span class="next-arrow" aria-hidden="true">→</span></span><span class="next-desc">Answers agents' routine checks in the thread, so they stay on the case</span></a></nav>
+</main>
+</body>
+</html>
