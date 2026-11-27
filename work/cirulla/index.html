@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cirulla · Filippo Lamanna</title>
-<meta name="description" content="Cirulla, the Ligurian card game, for iPhone: 1 vs 1 or 2 vs 2 against the computer, the regional rules as they are really played, in English and Italian, and 585 automated tests.">
+<meta name="description" content="Cirulla, the Ligurian card game, for iPhone: 1 vs 1 or 2 vs 2 against the computer, the regional rules as they are really played with four optional variants, in English and Italian, and 639 automated tests.">
 <meta property="og:title" content="Cirulla · Filippo Lamanna">
 <meta property="og:description" content="The Ligurian card game of fifteen, against the computer.">
 <meta property="og:image" content="https://filippolamanna.github.io/assets/img/og.png">
@@ -55,8 +55,8 @@
     <h2 class="mono">01 · WHAT IT DOES</h2>
     <div class="body">
       <p>Cirulla is a Ligurian card game in the Scopa family: you capture table cards that match your card or add up to 15. There are few good ways to play it on a phone, and card apps often get the regional rules wrong.</p>
-      <p>This iPhone app plays a full match against the computer at three difficulty levels, one against one or two against two with a computer partner, following the rules as they are played in Liguria. Two against two came in version 1.1, asked for by a player. It keeps the traditional secret declarations (buona and cirulla), marks each scopa on the pile of cards taken, shows a full score breakdown after each hand, and saves automatically so you can pick up later. It keeps your statistics, separately for 1 vs 1 and 2 vs 2: games played, won and lost at each level.</p>
-      <p>It is in English and Italian. You choose the cards at first start, from three decks (Ligurian, Classic or the app's own Simple cards), and can switch at any time, even mid-game. Settings also hold the four house rules, capture hints, haptics, match length and a choice of two app icons.</p>
+      <p>This iPhone app plays a full match against the computer at three difficulty levels, one against one or two against two with a computer partner, following the rules as they are played in Liguria. Two against two came in version 1.1, asked for by a player. It keeps the traditional secret declarations (buona and cirulla), marks each scopa on the pile of cards taken, shows a full score breakdown after each hand, and saves automatically: the home screen shows the mode, level and score of the match in progress, so you can pick up later. It keeps your statistics, separately for 1 vs 1 and 2 vs 2: games played, won and lost at each level.</p>
+      <p>It is in English and Italian. You choose the cards at first start, from three decks (Ligurian, Classic or the app's own Simple cards), and can switch at any time, even mid-game. Settings also hold the four house rules, the four variants added in version 1.2, capture hints, haptics, match length and a choice of two app icons.</p>
     </div>
   </section>
 
@@ -64,7 +64,7 @@
     <h2 class="mono">02 · HOW IT WORKS</h2>
     <div class="body">
       <ul>
-        <li>The game engine is a separate Swift package with no user interface, for two or four players. It encodes every rule: a card captures an equal card, cards that add up to its value, or cards that make 15 with it, but when an equal card is on the table it takes that card or makes 15, never a sum; an Ace sweeps the whole table for a scopa unless an Ace is already there; the seven of hearts (the matta) takes its value when you declare with it and in the dealer's opening bonus; and all end-of-hand scoring including primiera.</li>
+        <li>The game engine is a separate Swift package with no user interface, for two or four players. It encodes every rule: a card captures an equal card, cards that add up to its value, or cards that make 15 with it, but when an equal card is on the table it takes that card or makes 15, never a sum, unless Scelta libera is switched on; an Ace sweeps the whole table for a scopa unless an Ace is already there; the seven of hearts (the matta) takes its value when you declare with it and in the dealer's opening bonus; and all end-of-hand scoring including primiera.</li>
         <li>Every match comes from a seed, so any game can be replayed exactly from its seed and list of moves. That made rule bugs reproducible. Since 1.1 the app keeps the game in progress and the last five games on the phone in that form, about 1.3 KB for a 51-point match. In Support, a switch that is off by default attaches them to the player's message, and a replay tool in debug builds plays a received game move by move in the simulator and checks that it reaches the same scores.</li>
         <li>Easy plays randomly but prefers captures. Medium looks one move ahead and weighs scopa chances, the seven of diamonds, diamonds, primiera and the risk of leaving a table the opponent can sweep.</li>
         <li>Hard uses Monte Carlo search: it deals the unseen cards at random many times, plays each option to the end of the hand, and picks the move with the best average result. It only sees what a real player would see.</li>
@@ -72,7 +72,9 @@
         <li>Declarations are never prompted: on your own turn, before your first card of the deal, you tap three times anywhere on the table, the way a real player speaks up, and the game counts what the hand is worth (10 if all three cards are equal, otherwise 3). A wrong call gets a small shake and no penalty. A card is played with a tap or by swiping it up.</li>
         <li>In 2 vs 2 you and your partner sit opposite each other, against two opponents at your sides. Everything is counted per pair: one pile of cards taken and one score. Each player declares only their own cards, on their own turn, and partners see each other's cards only once they are declared. A brass bar shows whose turn it is.</li>
         <li>Each scopa is marked on the pile as at a real table: the card that made it lies face up across the cards taken, with a count after three.</li>
-        <li>Four Ligurian house rules are on unless you switch them off: cappotto (all ten diamonds wins the match), scciupon de fotta (a scopa with the last card of the hand does not count), a monte (two or more Aces dealt to the table void the deal) and the dealer's four of a kind.</li>
+        <li>Four Ligurian house rules are on unless you switch them off: cappotto (all ten diamonds wins the match), scciupon de fotta (a scopa with the last card of the hand does not count), a monte (two or more Aces dealt to the table void the deal) and the dealer's four of a kind (capotùn).</li>
+        <li>Since 1.2 there are four variants, off unless you switch them on: Scelta libera (with an equal card on the table you may also take cards that add up to it), Doppia buona (three Aces, 2s or 3s are worth 13 instead of 10), Grande al sei (the grande is worth 6 with the seven of diamonds, and 7 with the seven and the six) and Famiglia reale (the Fante, Donna and Re of diamonds in your hand, declared for 30). A match keeps the rules it began with.</li>
+        <li>The computer plays every variant at every level. With Scelta libera on, Hard beat Medium in 323 of 400 self-played matches (80.8%), against 81.5% under the standard rules.</li>
         <li>Matches run to the traditional 31, 51 or 101 points.</li>
         <li>Every word on screen and every spoken VoiceOver line is in English and Italian. A test fails if any text in the app is missing its Italian.</li>
         <li>It can be played with VoiceOver: each card says whose it is, a scopa or a declaration is announced, each computer move is announced with its seat, and there is one Declare action.</li>
@@ -88,10 +90,10 @@
         <figure class="shot"><img src="/assets/img/cirulla/02-scopa.png" alt="Scopa! You have cleared the table, and the card that made it lies face up across your pile of cards taken" width="480" height="1043" loading="lazy"><figcaption class="mono">Scopa</figcaption></figure>
         <figure class="shot"><img src="/assets/img/cirulla/03-two-vs-two.png" alt="Two against two: a brass bar marks your partner's turn, and the opponent on the right has declared a buona, so that hand lies face up" width="480" height="1043" loading="lazy"><figcaption class="mono">Two against two</figcaption></figure>
         <figure class="shot"><img src="/assets/img/cirulla/04-hand-result.png" alt="The end-of-hand score breakdown, category by category" width="480" height="1043" loading="lazy"><figcaption class="mono">Hand over</figcaption></figure>
-        <figure class="shot"><img src="/assets/img/cirulla/05-settings.png" alt="Settings: the Ligurian, Classic and Simple decks with sample cards, capture hints and haptics" width="480" height="1043" loading="lazy"><figcaption class="mono">Settings</figcaption></figure>
-        <figure class="shot"><img src="/assets/img/cirulla/06-italian.png" alt="The home screen in Italian: Continua, the choice between 1 contro 1 and 2 contro 2, and the levels Facile, Medio and Difficile" width="480" height="1043" loading="lazy"><figcaption class="mono">In Italian</figcaption></figure>
+        <figure class="shot"><img src="/assets/img/cirulla/05-variants.png" alt="Settings: the house rules A monte and Four of a kind (capotùn) switched on, then the four variants Scelta libera, Doppia buona, Grande al sei and Famiglia reale, all off" width="480" height="1043" loading="lazy"><figcaption class="mono">Variants</figcaption></figure>
+        <figure class="shot"><img src="/assets/img/cirulla/06-italian.png" alt="The home screen in Italian: three Ligurian cards above the title, Continua with the match in progress (2 contro 2, Medio, 34 a 28), the choice between 1 contro 1 and 2 contro 2, and the levels Facile, Medio and Difficile" width="480" height="1043" loading="lazy"><figcaption class="mono">In Italian</figcaption></figure>
       </div>
-      <p class="shots-credit mono">The Ligurian cards are Abjiklam's Chkobba deck, CC BY-SA 4.0. Classic cards in Settings by Adrian Kennard, CC0.</p>
+      <p class="shots-credit mono">The Ligurian cards are Abjiklam's Chkobba deck, CC BY-SA 4.0.</p>
     </div>
   </section>
 
@@ -99,10 +101,10 @@
     <h2 class="mono">04 · RESULTS</h2>
     <div class="body">
       <div class="stats">
-        <div class="stat"><b>585</b><span>automated tests on the game engine and its packages, because for a traditional game the rules are the product</span></div>
+        <div class="stat"><b>639</b><span>automated tests on the game engine and its packages, because for a traditional game the rules are the product</span></div>
         <div class="stat"><b>3</b><span>AI levels, each checked by thousands of self-played matches to be clearly stronger than the one below</span></div>
         <div class="stat"><b>0</b><span>personal data collected: no accounts, ads or analytics, and no network use except the optional Support form</span></div>
-        <div class="stat"><b>309</b><span>commits, with about 11,000 lines of Swift in the app and packages</span></div>
+        <div class="stat"><b>346</b><span>commits, with about 11,800 lines of Swift in the app and packages</span></div>
       </div>
     </div>
   </section>
@@ -114,6 +116,7 @@
       <p>Playing it on my phone, I caught a rules error the model had written into the spec: the capture obligation applies to the card you play, not your whole hand. The hard part was rule fidelity. Small misreadings change how the game feels, and only real play exposed them.</p>
       <p>After launch, players' reviews found two more rules errors from the same spec: with an equal card on the table, the app would not let you make 15 instead, and an Ace that swept the table did not count as a scopa. I checked both against the Italian Wikipedia article on Cirulla and fixed them in version 1.0.1, with tests for each case.</p>
       <p>Version 1.1 came from players too. Two against two was asked for by a player, and I decided how it should play: the partner opposite, one score per pair, each player declaring only on their own turn. Another player saw "Scopa!" appear without the scopa being counted at once, and from one sentence I could not reproduce it. That is why the app now keeps a log of recent games that a player can attach to a support message, so I can replay the exact game. Both were written with AI assistance (Claude Code), test-first.</p>
+      <p>Version 1.2 came from a player who wrote with the rules of their own table. On one of them the sources disagreed: the Italian Wikipedia article says you must take an equal card, while Pagat says the choice is free. I kept the stricter rule as the standard and made four of the requests switches, off unless you switch them on. A fifth was already in the app as the dealer's four of a kind, now also given its Ligurian name, capotùn, and play over Wi-Fi is left for later. About 3,500 seeded computer-against-computer matches give results identical to 1.1, so with the variants off the game is the same as in 1.1.</p>
     </div>
   </section>
 
@@ -123,6 +126,7 @@
       <ul>
         <li>Rules are the product. For a traditional game, being correct matters more than any feature.</li>
         <li>Keeping the game logic in its own tested package made it possible to change the look and motion without breaking play.</li>
+        <li>When sources disagree on a rule, an option that is off by default serves the players who asked without changing the game for everyone else.</li>
         <li>Planning in detail first, then building in small tested steps, got to a finished-feeling app fast.</li>
       </ul>
     </div>
